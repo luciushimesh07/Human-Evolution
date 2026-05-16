@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Human Evolution</title>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    body{
+      width:100%;
+      height:100vh;
+      overflow:hidden;
+      background:black;
+      font-family: Arial, sans-serif;
+    }
+
+    .hero{
+  position:relative;
+  width:100%;
+  height:100vh;
+  overflow:hidden;
+  display:flex;
+  align-items:flex-end;
+  justify-content:center;
+  padding-bottom:70px;
+
+  background:
+    linear-gradient(to bottom, rgba(0,0,0,0.28), rgba(0,0,0,0.58)),
+    url("https://png.pngtree.com/background/20230612/original/pngtree-painting-of-men-sitting-around-a-fire-in-a-forest-picture-image_3186055.jpg");
+  background-size:cover;
+  background-position:center;
+  background-repeat:no-repeat;
+
+  animation:bgZoom 18s ease-in-out infinite alternate;
+}
+
+
+.hero::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:
+    linear-gradient(to top, rgba(0,0,0,0.55), transparent 45%),
+    radial-gradient(circle at center, transparent 30%, rgba(0,0,0,0.35) 100%);
+  pointer-events:none;
+  z-index:1;
+}
+
+.mist{
+  position:absolute;
+  left:-10%;
+  width:120%;
+  height:38%;
+  top:-2%;
+  filter:blur(42px);
+  opacity:0.65;
+  pointer-events:none;
+  z-index:2;
+}
+
+.mist1{
+  background:
+    radial-gradient(circle at 20% 50%, rgba(255,255,255,0.18), transparent 35%),
+    radial-gradient(circle at 55% 35%, rgba(255,255,255,0.12), transparent 30%),
+    radial-gradient(circle at 85% 50%, rgba(255,255,255,0.14), transparent 34%);
+  animation:mistDrift1 14s ease-in-out infinite alternate;
+}
+
+.mist2{
+  top:8%;
+  opacity:0.4;
+  background:
+    radial-gradient(circle at 30% 60%, rgba(255,255,255,0.10), transparent 34%),
+    radial-gradient(circle at 70% 40%, rgba(255,255,255,0.08), transparent 32%);
+  animation:mistDrift2 18s ease-in-out infinite alternate;
+}
+
+.content{
+  position:relative;
+  z-index:3;
+  text-align:center;
+  animation:fade 1.8s ease;
+}
+
+h1{
+  color:rgba(255,255,255,0.9);
+  font-size:clamp(2rem,4vw,4rem);
+  letter-spacing:0.35em;
+  text-transform:uppercase;
+  font-weight:200;
+  text-shadow:0 0 24px rgba(0,0,0,0.9);
+}
+
+.line{
+  width:120px;
+  height:1px;
+  background:rgba(255,255,255,0.35);
+  margin:18px auto 0;
+}
+
+@keyframes mistDrift1{
+  0%   { transform:translateX(-2%) translateY(0) scale(1); }
+  100% { transform:translateX(3%) translateY(12px) scale(1.08); }
+}
+
+@keyframes mistDrift2{
+  0%   { transform:translateX(2%) translateY(6px) scale(1); }
+  100% { transform:translateX(-3%) translateY(18px) scale(1.1); }
+}
+
+@keyframes glowPulse{
+  0%   { opacity:0.65; }
+  100% { opacity:1; }
+}
+
+@keyframes bgZoom{
+  0%   { background-size:100% auto; }
+  100% { background-size:108% auto; }
+}
+
+@keyframes fade{
+  from{ opacity:0; transform:translateY(25px); }
+  to  { opacity:1; transform:translateY(0); }
+}
+.content{
+  position:relative;
+  z-index:3;
+  text-align:center;
+  animation:fade 1.8s ease;
+
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+
+  margin-top:40px;
+}
+h1{
+  color:rgba(255,255,255,0.9);
+  font-size:clamp(2rem,4vw,4rem);
+  letter-spacing:0.35em;
+  text-transform:uppercase;
+  font-weight:200;
+  text-shadow:0 0 24px rgba(0,0,0,0.9);
+}
+.hero{
+  isolation:isolate;
+}
+
+.time-layer{
+  position:absolute;
+  inset:0;
+  z-index:2;
+  pointer-events:none;
+  opacity:0;
+  transition:opacity 1.6s ease, transform 1.6s ease, filter 1.6s ease;
+  will-change:opacity, transform, filter;
+}
+
+.time-layer.is-visible{
+  opacity:1;
+}
+
+.hero{
+  transition:filter 1.6s ease;
+}
+
+/* subtle cinematic grading presets */
+.scene-morning{
+  background:
+    linear-gradient(to bottom, rgba(255,214,170,0.26), rgba(55,82,125,0.18) 55%, rgba(0,0,0,0.18)),
+    radial-gradient(circle at 50% 22%, rgba(255,220,180,0.22), transparent 34%);
+  filter:saturate(0.98) contrast(1.03) brightness(1.08);
+}
+
+.scene-noon{
+  background:
+    linear-gradient(to bottom, rgba(255,255,255,0.10), rgba(90,120,170,0.10) 55%, rgba(0,0,0,0.12)),
+    radial-gradient(circle at 50% 18%, rgba(255,255,255,0.12), transparent 30%);
+  filter:saturate(0.96) contrast(1.06) brightness(1.15);
+}
+
+.scene-evening{
+  background:
+    linear-gradient(to bottom, rgba(255,160,92,0.28), rgba(105,54,90,0.22) 55%, rgba(0,0,0,0.28)),
+    radial-gradient(circle at 50% 18%, rgba(255,190,130,0.18), transparent 32%);
+  filter:saturate(1.02) contrast(1.08) brightness(0.96);
+}
+
+.scene-night{
+  background:
+    linear-gradient(to bottom, rgba(6,16,42,0.48), rgba(9,14,28,0.50) 55%, rgba(0,0,0,0.56)),
+    radial-gradient(circle at 50% 16%, rgba(90,130,255,0.10), transparent 30%);
+  filter:saturate(0.88) contrast(1.1) brightness(0.78);
+}
+
+.scene-dark-night{
+  background:
+    linear-gradient(to bottom, rgba(0,0,0,0.68), rgba(5,8,18,0.66) 55%, rgba(0,0,0,0.78)),
+    radial-gradient(circle at 50% 16%, rgba(70,110,220,0.06), transparent 30%);
+  filter:saturate(0.78) contrast(1.15) brightness(0.62);
+}
+
+.scene-early-morning{
+  background:
+    linear-gradient(to bottom, rgba(175,205,230,0.24), rgba(110,140,170,0.16) 55%, rgba(0,0,0,0.16)),
+    radial-gradient(circle at 50% 22%, rgba(255,210,180,0.14), transparent 34%);
+  filter:saturate(0.9) contrast(1.04) brightness(1.0);
+}
+.evolution-summary{
+  position:absolute;
+  top:3.5%;
+  left:50%;
+  transform:translateX(-50%) scale(0.88);
+
+  width:min(760px,86vw);
+
+  z-index:4;
+  padding:12px 14px 10px;
+
+  background:rgba(255,255,255,0.05);
+  border:1px solid rgba(255,255,255,0.12);
+  border-radius:16px;
+
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
+
+  box-shadow:0 10px 28px rgba(0,0,0,0.24);
+
+  color:rgba(255,255,255,0.88);
+
+  animation:fade 1.8s ease;
+}
+.summary-label{
+  font-size:0.82rem;
+  letter-spacing:0.22em;
+  text-transform:uppercase;
+  font-weight:500;
+  margin-bottom:12px;
+  color:rgba(255,255,255,0.74);
+  text-align:center;
+}
+
+.summary-track{
+  position:relative;
+  display:grid;
+  grid-template-columns:repeat(5, 1fr);
+  gap:10px;
+  align-items:center;
+}
+
+.summary-track::before{
+  content:"";
+  position:absolute;
+  left:6%;
+  right:6%;
+  top:20px;
+  height:1px;
+  background:linear-gradient(to right,
+    rgba(255,255,255,0.12),
+    rgba(255,255,255,0.34),
+    rgba(255,255,255,0.12));
+}
+
+.summary-step{
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  text-align:center;
+  gap:10px;
+  min-width:0;
+}
+
+.summary-dot{
+  width:12px;
+  height:12px;
+  border-radius:50%;
+  background:rgba(255,255,255,0.86);
+  box-shadow:0 0 0 6px rgba(255,255,255,0.08);
+  z-index:1;
+}
+
+.summary-text{
+  font-size:0.84rem;
+  line-height:1.25;
+  letter-spacing:0.08em;
+  text-transform:uppercase;
+  color:rgba(255,255,255,0.78);
+}
+
+@media (max-width: 700px){
+  .evolution-summary{
+    top:5%;
+    padding:14px 14px 12px;
+  }
+
+  .summary-track{
+    grid-template-columns:1fr;
+    gap:12px;
+  }
+
+  .summary-track::before{
+    left:50%;
+    right:auto;
+    top:10px;
+    width:1px;
+    height:calc(100% - 20px);
+    background:linear-gradient(to bottom,
+      rgba(255,255,255,0.12),
+      rgba(255,255,255,0.28),
+      rgba(255,255,255,0.12));
+  }
+
+  .summary-step{
+    flex-direction:row;
+    justify-content:flex-start;
+    gap:12px;
+    padding-left:4px;
+  }
+
+  .summary-dot{
+    flex:0 0 auto;
+  }
+
+  .summary-text{
+    text-align:left;
+  }
+}
+.summary-text small{
+  display:block;
+  margin-top:5px;
+
+  font-size:0.63rem;
+  letter-spacing:0.10em;
+  text-transform:none;
+
+  color:rgba(255,255,255,0.48);
+  font-weight:400;
+}
+.summary-step{
+  cursor:default;
+}
+
+.summary-step[data-phase] .summary-dot{
+  cursor:pointer;
+  border:none;
+  outline:none;
+  appearance:none;
+  -webkit-appearance:none;
+}
+
+.summary-step[data-phase] .summary-dot:hover{
+  transform:scale(1.08);
+  box-shadow:0 0 0 7px rgba(255,255,255,0.11);
+}
+
+.phase-overlay{
+  position:fixed;
+  inset:0;
+  z-index:9999;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+  opacity:0;
+  pointer-events:none;
+  transition:opacity 0.45s ease;
+  background:rgba(0,0,0,0.18);
+  backdrop-filter:blur(16px) saturate(0.9);
+  -webkit-backdrop-filter:blur(16px) saturate(0.9);
+}
+
+.phase-overlay.visible{
+  opacity:1;
+  pointer-events:auto;
+}
+
+.phase-card{
+  position:relative;
+  width:min(360px, 92vw);
+  padding:18px 18px 16px;
+  text-align:center;
+  border-radius:20px;
+  background:rgba(255,255,255,0.08);
+  border:1px solid rgba(255,255,255,0.16);
+  box-shadow:0 18px 50px rgba(0,0,0,0.45);
+  color:rgba(255,255,255,0.92);
+  transform:translateY(14px) scale(0.97);
+  transition:transform 0.5s ease;
+}
+
+.phase-overlay.visible .phase-card{
+  transform:translateY(0) scale(1);
+}
+
+.phase-line{
+  width:0;
+  height:1px;
+  margin:2px auto 16px;
+  background:rgba(255,255,255,0.86);
+  box-shadow:0 0 12px rgba(255,255,255,0.22);
+  transition:width 0.75s ease;
+}
+
+.phase-overlay.visible .phase-line{
+  width:120px;
+}
+
+.phase-image{
+  width:100%;
+  max-width:220px;
+  height:132px;
+  object-fit:cover;
+  border-radius:14px;
+  display:block;
+  margin:0 auto 14px;
+  box-shadow:0 10px 24px rgba(0,0,0,0.32);
+}
+
+.phase-card h2{
+  font-size:1.15rem;
+  letter-spacing:0.12em;
+  text-transform:uppercase;
+  margin-bottom:10px;
+  font-weight:500;
+}
+
+.phase-card p{
+  font-size:0.9rem;
+  line-height:1.55;
+  color:rgba(255,255,255,0.78);
+  max-width:300px;
+  margin:0 auto;
+}
+
+.phase-close{
+  position:absolute;
+  top:10px;
+  right:12px;
+  width:32px;
+  height:32px;
+  border:none;
+  border-radius:50%;
+  background:rgba(255,255,255,0.08);
+  color:rgba(255,255,255,0.9);
+  font-size:1.2rem;
+  line-height:32px;
+  cursor:pointer;
+}
+
+.phase-close:hover{
+  background:rgba(255,255,255,0.14);
+}
+.explore-btn{
+  position:relative;
+
+  padding:13px 34px;
+  margin-bottom:34px;
+  
+
+  border:1px solid rgba(255,255,255,0.22);
+  border-radius:999px;
+
+  background:rgba(255,255,255,0.06);
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
+
+  color:rgba(255,255,255,0.9);
+
+  font-size:0.82rem;
+  letter-spacing:0.28em;
+  text-transform:uppercase;
+  font-weight:500;
+
+  cursor:pointer;
+  overflow:hidden;
+
+  transition:
+    transform 0.35s ease,
+    background 0.35s ease,
+    border-color 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+.explore-btn::before{
+  content:"";
+  position:absolute;
+  inset:0;
+
+  background:
+    linear-gradient(
+      120deg,
+      transparent 0%,
+      rgba(255,255,255,0.18) 45%,
+      transparent 100%
+    );
+
+  transform:translateX(-130%);
+  transition:transform 0.8s ease;
+}
+
+.explore-btn:hover{
+  transform:translateY(-2px) scale(1.02);
+
+  background:rgba(255,255,255,0.1);
+  border-color:rgba(255,255,255,0.34);
+
+  box-shadow:
+    0 10px 26px rgba(0,0,0,0.32),
+    0 0 24px rgba(255,255,255,0.05);
+}
+
+.explore-btn:hover::before{
+  transform:translateX(130%);
+}
+
+.explore-btn:active{
+  transform:scale(0.98);
+}
+.entry-transition{
+  position:fixed;
+  inset:0;
+  z-index:99999;
+  background:
+    radial-gradient(circle at center, rgba(255,255,255,0.04), transparent 35%),
+    linear-gradient(to bottom, rgba(0,0,0,0.98), rgba(0,0,0,0.92));
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  opacity:0;
+  pointer-events:none;
+  transition:opacity 0.6s ease;
+  overflow:hidden;
+}
+
+.entry-transition.show{
+  opacity:1;
+  pointer-events:auto;
+}
+
+.entry-transition-content{
+  text-align:center;
+  color:rgba(255,255,255,0.92);
+  transform:translateY(8px);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+}
+
+.entry-transition-title{
+  font-size:clamp(1.5rem, 3vw, 3rem);
+  letter-spacing:0.3em;
+  text-transform:uppercase;
+  font-weight:300;
+  opacity:0;
+  transform:translateY(12px);
+  transition:opacity 0.8s ease, transform 0.8s ease;
+  text-shadow:0 0 18px rgba(255,255,255,0.08);
+}
+
+.entry-transition-subtitle{
+  margin-top:14px;
+  font-size:clamp(0.78rem, 1.5vw, 1rem);
+  letter-spacing:0.22em;
+  text-transform:uppercase;
+  color:rgba(255,255,255,0.62);
+  opacity:0;
+  transform:translateY(12px);
+  transition:opacity 0.8s ease, transform 0.8s ease;
+}
+
+.entry-transition-line{
+  width:0;
+  height:1px;
+  margin-top:16px;
+  background:rgba(255,255,255,0.55);
+  box-shadow:0 0 18px rgba(255,255,255,0.14);
+  transition:width 0.9s ease;
+}
+
+.entry-transition.show::before{
+  content:"";
+  position:absolute;
+  inset:0;
+}
+
+.entry-transition.show-title .entry-transition-title{
+  opacity:1;
+  transform:translateY(0);
+}
+
+.entry-transition.show-subtitle .entry-transition-subtitle{
+  opacity:1;
+  transform:translateY(0);
+}
+
+.entry-transition.show-line .entry-transition-line{
+  width:140px;
+}
+.swipe-notice{
+  position:fixed;
+  bottom:24px;
+  right:24px;
+  z-index:999999;
+
+  padding:10px 16px;
+
+  background:rgba(0,0,0,0.45);
+  border:1px solid rgba(255,255,255,0.16);
+  border-radius:999px;
+
+  color:white;
+
+  font-size:0.72rem;
+  letter-spacing:0.14em;
+  text-transform:uppercase;
+
+  backdrop-filter:blur(8px);
+
+  animation:swipePulse 2s ease-in-out infinite;
+}
+
+.swipe-notice span{
+  display:inline-block;
+  margin-left:4px;
+  font-size:1rem;
+  animation:arrowMove 1.2s ease-in-out infinite;
+}
+
+@keyframes arrowMove{
+  0%,100%{
+    transform:translateX(0);
+  }
+  50%{
+    transform:translateX(6px);
+  }
+}
+
+@keyframes swipePulse{
+  0%,100%{
+    opacity:0.55;
+  }
+  50%{
+    opacity:1;
+  }
+}
+  </style>
+</head>
+
+<body>
+  <div class="swipe-notice">
+  Press <span>→</span> to Change Time
+</div>
+
+  <section class="hero">
+  <div class="mist mist1"></div>
+  <div class="mist mist2"></div>
+   <div class="time-layer time-layer-a"></div>
+<div class="time-layer time-layer-b"></div>
+<div class="evolution-summary">
+  <div class="summary-label">Human Evolution — Linear Summary</div>
+
+  <div class="summary-track">
+
+ <div class="summary-step" data-phase="early-primates">
+  <button class="summary-dot" type="button" aria-label="Open Early Primates"></button>
+  <span class="summary-text">
+    Early Primates<br>
+    <small>~65 Million Years Ago</small>
+  </span>
+</div>
+<div class="summary-step" data-phase="first-hominins">
+  <button class="summary-dot" type="button" aria-label="Open First Hominins"></button>
+  <span class="summary-text">
+    First Hominins<br>
+    <small>Beginning of Upright Evolution</small>
+  </span>
+</div>
+
+<div class="summary-step" data-phase="homo-erectus">
+  <button class="summary-dot" type="button" aria-label="Open Homo Erectus"></button>
+  <span class="summary-text">
+    Homo Erectus<br>
+    <small>Fire, Migration & Survival</small>
+  </span>
+</div>
+
+<div class="summary-step" data-phase="cognitive-revolution">
+  <button class="summary-dot" type="button" aria-label="Open Cognitive Revolution"></button>
+  <span class="summary-text">
+    Cognitive Revolution<br>
+    <small>Language, Art & Culture</small>
+  </span>
+</div>
+
+<div class="summary-step" data-phase="modern-civilisation">
+  <button class="summary-dot" type="button" aria-label="Open Modern Civilization"></button>
+  <span class="summary-text">
+    Modern Civilization<br>
+    <small>Technology & Global Society</small>
+  </span>
+</div>
+
+</div>
+</div>
+<div class="content">
+<button class="explore-btn" id="exploreBtn">Explore</button>
+  <h1>Human Evolution</h1>
+  <div class="line"></div>
+</div>
+<div class="phase-overlay" id="phaseOverlay" aria-hidden="true">
+  <div class="phase-card" role="dialog" aria-modal="true" aria-labelledby="phaseTitle">
+    <button class="phase-close" id="phaseClose" type="button" aria-label="Close panel">×</button>
+
+    <div class="phase-line"></div>
+
+    <img
+      id="phaseImage"
+      class="phase-image"
+      src="https://scx2.b-cdn.net/gfx/news/hires/2024/how-did-humans-learn-t-1.jpg"
+      alt="Early primate evolution"
+    >
+
+    <h2 id="phaseTitle">Early Primates</h2>
+    <p id="phaseDesc">
+      Early primates emerged as small, adaptable mammals in forested environments.
+      Their grasping hands, forward-facing eyes, and improved vision laid the foundation
+      for later human evolution.
+    </p>
+  </div>
+</div>
+
+<script>
+  const hero = document.querySelector('.hero');
+  const layerA = document.querySelector('.time-layer-a');
+  const layerB = document.querySelector('.time-layer-b');
+  const layers = [layerA, layerB];
+
+  const scenes = [
+    { name: 'morning', className: 'scene-morning' },
+    { name: 'noon', className: 'scene-noon' },
+    { name: 'evening', className: 'scene-evening' },
+    { name: 'night', className: 'scene-night' },
+    { name: 'dark-night', className: 'scene-dark-night' },
+    { name: 'early-morning', className: 'scene-early-morning' }
+  ];
+
+  let currentScene = 0;
+  let activeLayer = 0;
+
+  function applyScene(index) {
+    const scene = scenes[index];
+    const nextLayer = layers[activeLayer];
+    const prevLayer = layers[1 - activeLayer];
+
+    nextLayer.className = `time-layer time-layer-${activeLayer === 0 ? 'a' : 'b'} ${scene.className}`;
+    prevLayer.classList.remove('is-visible');
+    nextLayer.classList.add('is-visible');
+
+    hero.style.filter = getComputedStyle(nextLayer).filter;
+
+    activeLayer = 1 - activeLayer;
+    currentScene = index;
+  }
+
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' && !e.repeat) {
+      currentScene = (currentScene + 1) % scenes.length;
+      applyScene(currentScene);
+    }
+  });
+
+  applyScene(0);
+    const phaseOverlay = document.getElementById('phaseOverlay');
+  const phaseClose = document.getElementById('phaseClose');
+  const phaseTitle = document.getElementById('phaseTitle');
+  const phaseDesc = document.getElementById('phaseDesc');
+  const phaseImage = document.getElementById('phaseImage');
+
+  const phaseData = {
+    'early-primates': {
+      title: 'Early Primates',
+      image: 'https://scx2.b-cdn.net/gfx/news/hires/2024/how-did-humans-learn-t-1.jpg',
+      desc: 'Early primates emerged as small, adaptable mammals in forest environments. Their grasping hands, forward-facing eyes, and improved vision created the evolutionary base that later supported the human line.'
+    },
+    'first-hominins': {
+      title: 'First Hominins',
+      image: 'https://i.pinimg.com/736x/43/18/c3/4318c368830c1be5c24fbe6b62fd182b.jpg',
+      desc: 'The first hominins marked a major step toward human evolution. Upright posture, tool use, and adaptation to changing environments began to separate them from earlier primate ancestors.'
+    },
+    'homo-erectus': {
+      title: 'Homo Erectus',
+      image: 'https://i.pinimg.com/1200x/74/10/79/741079a3988affdcaf1ee47f97a59a2a.jpg',
+      desc: 'Homo erectus was a highly important species in human evolution. With better mobility, larger brains, and control of fire, it spread across regions and became one of the most successful early human relatives.'
+    },
+    'cognitive-revolution': {
+      title: 'Cognitive Revolution',
+      image: 'https://i.pinimg.com/736x/4f/0e/b4/4f0eb47a2d32554786e54109f1d2ae19.jpg',
+      desc: 'The cognitive revolution transformed humans into symbolic thinkers. Language, imagination, cooperation, art, and complex planning allowed human groups to organize in ways no earlier species could.'
+    },
+    'modern-civilisation': {
+      title: 'Modern Civilization',
+      image: 'https://i.pinimg.com/736x/72/a9/02/72a902a93d28138249cfda25d551bc58.jpg',
+      desc: 'Modern civilization reflects the result of long evolutionary and cultural progress. Agriculture, cities, science, technology, and global communication reshaped human life into the connected world seen today.'
+    }
+  };
+
+  function openPhase(key) {
+    const data = phaseData[key];
+    if (!data) return;
+
+    phaseTitle.textContent = data.title;
+    phaseDesc.textContent = data.desc;
+    phaseImage.src = data.image;
+
+    phaseOverlay.classList.add('visible');
+    phaseOverlay.setAttribute('aria-hidden', 'false');
+  }
+
+  function closePhase() {
+    phaseOverlay.classList.remove('visible');
+    phaseOverlay.setAttribute('aria-hidden', 'true');
+  }
+
+  document.querySelectorAll('.summary-step[data-phase]').forEach(step => {
+    const key = step.dataset.phase;
+    const dot = step.querySelector('.summary-dot');
+
+    dot.addEventListener('click', (e) => {
+      e.stopPropagation();
+      openPhase(key);
+    });
+  });
+
+  phaseClose.addEventListener('click', closePhase);
+
+  phaseOverlay.addEventListener('click', (e) => {
+    if (e.target === phaseOverlay) closePhase();
+  });
+
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closePhase();
+  });
+  const exploreBtn = document.getElementById('exploreBtn');
+
+  const transitionLayer = document.createElement('div');
+  transitionLayer.className = 'entry-transition';
+  transitionLayer.innerHTML = `
+    <div class="entry-transition-content">
+      <div class="entry-transition-title">FAMILY TREE</div>
+      <div class="entry-transition-subtitle">OF HUMANS</div>
+      <div class="entry-transition-line"></div>
+    </div>
+  `;
+  document.body.appendChild(transitionLayer);
+
+  exploreBtn.addEventListener('click', () => {
+    transitionLayer.classList.add('show');
+
+    setTimeout(() => {
+      transitionLayer.classList.add('show-title');
+    }, 1200);
+
+    setTimeout(() => {
+      transitionLayer.classList.add('show-subtitle');
+      transitionLayer.classList.add('show-line');
+    }, 2800);
+
+    setTimeout(() => {
+      window.location.href = 'explore.html';
+    }, 4300);
+  });
+</script>
+</section>
+
+</body>
+</html>
